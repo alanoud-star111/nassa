@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Siem Hoogma — NASSA individual work</title>
+<meta name="description" content="Individual work of Siem Hoogma (NASSA, Team 5) for Senior Management & Information Technologies: six individual activities." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --surface:#121219;
+    --surface-2:#191922;
+    --line:#26262f;
+    --text:#f4f4f6;
+    --muted:#9a9aa8;
+    --accent:#6c5ce7;
+    --accent-soft:#b7acff;
+    --accent-2:#00d4a0;
+    --pink:#ff7aa8;
+    --blue:#6ea8ff;
+    --red:#ff8a8a;
+    --amber:#ffc46b;
+    --radius:18px;
+    --max:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);
+       -webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  @media(max-width:600px){.wrap{padding:0 16px}}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+      background:rgba(10,10,15,.8);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;text-decoration:none}
+  .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+  .back{font-size:.9rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .back:hover{color:var(--text)}
+
+  header.hero{position:relative;overflow:hidden;padding:72px 0 64px;border-bottom:1px solid var(--line)}
+  header.hero::before{content:"";position:absolute;inset:-40% 15% auto -10%;height:620px;
+    background:radial-gradient(45% 45% at 28% 40%,rgba(108,92,231,.34),transparent 70%),
+               radial-gradient(40% 40% at 72% 28%,rgba(0,212,160,.2),transparent 70%);
+    filter:blur(8px);pointer-events:none}
+  .profile{position:relative;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+  .photo{width:102px;height:140px;border-radius:16px;object-fit:cover;border:1px solid var(--line);
+         background:#fff;flex-shrink:0}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+        background:var(--surface);padding:6px 13px;border-radius:999px;font-size:.74rem;
+        color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:14px 0 6px}
+  .role{color:var(--accent-2);font-weight:600}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .fact{font-size:.82rem;padding:6px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+  .fact b{color:var(--text);font-weight:600}
+  .lede{position:relative;color:var(--muted);max-width:64ch;margin-top:28px;font-size:1.05rem}
+  .jump{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .jump a{font-size:.8rem;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;
+          background:rgba(108,92,231,.14);color:var(--accent-soft);border:1px solid rgba(108,92,231,.28)}
+  .jump a:hover{border-color:var(--accent)}
+
+  main{padding:56px 0 30px}
+  .activity{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+            padding:30px;margin-bottom:22px;scroll-margin-top:84px}
+  @media(max-width:600px){.activity{padding:20px 16px}}
+  .a-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+  .a-num{font-size:.76rem;font-weight:800;letter-spacing:.14em;color:var(--accent-2);text-transform:uppercase}
+  .a-date{font-size:.82rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+  .a-type{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .activity h2{font-size:clamp(1.3rem,2.6vw,1.65rem);letter-spacing:-.02em;font-weight:800;margin-bottom:18px}
+  .activity h3{font-size:1rem;font-weight:700;margin:24px 0 10px}
+  .activity p{color:#c9c9d3}
+  .activity p + p{margin-top:12px}
+  .text{max-width:72ch}
+
+  /* Activity 1: mind map */
+  .mm-center{display:inline-block;font-weight:700;padding:10px 16px;border-radius:12px;
+             background:var(--surface-2);border:1px solid var(--line);margin-bottom:18px}
+  .mm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.mm{grid-template-columns:1fr}}
+  .branch{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:16px 18px;background:var(--bg)}
+  .branch h4{font-size:.92rem;font-weight:700;color:var(--c);margin-bottom:8px}
+  .branch ul{list-style:none;font-size:.88rem;color:#c9c9d3}
+  .branch li{padding:4px 0;border-bottom:1px dashed var(--line)}
+  .branch li:last-child{border-bottom:0}
+  .mm.wide{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){.mm.wide{grid-template-columns:1fr}}
+  .branch.full{grid-column:1 / -1}
+  .branch b{color:var(--text);font-weight:600}
+  .branch ul ul{margin:4px 0 2px 12px;color:var(--muted);font-size:.84rem}
+  .branch ul ul li{border-bottom:0;padding:2px 0}
+  .branch ul ul li::before{content:"– "}
+
+  /* Callouts */
+  .quote{border-left:3px solid var(--accent-2);background:rgba(0,212,160,.07);border-radius:0 12px 12px 0;padding:16px 18px;max-width:72ch}
+  .quote strong{color:var(--accent-2)}
+  .note{border:1px solid rgba(255,196,107,.35);background:rgba(255,196,107,.08);border-radius:12px;padding:12px 16px;
+        font-size:.9rem;color:#e9dcc6;margin-top:16px}
+  .note b{color:var(--amber)}
+
+  /* Activity 2: examples */
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.ex{grid-template-columns:1fr}}
+  .excard{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+  .excard h4{font-size:1.02rem;font-weight:700}
+  .verdict{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:2px 0 8px}
+  .v-amber{color:var(--amber)} .v-red{color:var(--red)}
+  .fine{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--text);margin-bottom:8px}
+  .excard p{font-size:.88rem}
+  .impl{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .impl span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .small{font-size:.86rem;color:var(--muted)!important;max-width:72ch}
+
+  /* Activity 3: diagrams */
+  .diagrams{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:880px){.diagrams{grid-template-columns:1fr}}
+  .dg{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);display:flex;flex-direction:column}
+  .dg h4{font-size:.95rem;font-weight:700;margin-bottom:14px}
+  .dg .note{margin-top:auto}
+  .dg .spacer{flex:1;min-height:14px}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .colh{font-size:.74rem;font-weight:700;text-align:center;padding:6px 4px;border-radius:8px;margin-bottom:6px}
+  .chip{font-size:.78rem;text-align:center;padding:6px 6px;border-radius:8px;margin-bottom:6px;border:1px solid}
+  .k-blue .colh{background:rgba(110,168,255,.22);color:#cfe0ff}
+  .k-blue .chip{border-color:rgba(110,168,255,.35);background:rgba(110,168,255,.08)}
+  .k-purple .colh{background:rgba(108,92,231,.3);color:#ddd7ff}
+  .k-purple .chip{border-color:rgba(108,92,231,.4);background:rgba(108,92,231,.1)}
+  .k-red .colh{background:rgba(255,138,138,.22);color:#ffd6d6}
+  .k-red .chip{border-color:rgba(255,138,138,.35);background:rgba(255,138,138,.08)}
+  .chip.strong{font-weight:700}
+
+  .fish{display:flex;flex-direction:column;gap:6px}
+  .causes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cause{border:1px solid var(--line);border-radius:10px;padding:10px}
+  .cause b{display:block;font-size:.8rem;margin-bottom:4px}
+  .cause.hot{border-color:rgba(255,138,138,.45);background:rgba(255,138,138,.07)}
+  .cause.hot b{color:var(--red)}
+  .cause ul{list-style:none;font-size:.78rem;color:#c9c9d3}
+  .cause li::before{content:"– ";color:var(--muted)}
+  .effect{font-size:.82rem;font-weight:700;text-align:center;padding:10px;border-radius:10px;
+          border:1px solid rgba(255,138,138,.5);background:rgba(255,138,138,.12);color:#ffd6d6}
+  .arrow{color:var(--muted);text-align:center;font-size:1.2rem}
+
+  .flow{display:grid;grid-template-columns:64px repeat(4,1fr);gap:6px;font-size:.74rem;align-items:stretch}
+  .flow .h{font-weight:700;text-align:center;color:var(--muted);align-self:end}
+  .flow .rl{font-weight:700;display:flex;align-items:center}
+  .flow .c{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;display:flex;align-items:center;justify-content:center}
+  .flow .ai{border-color:rgba(0,212,160,.4);background:rgba(0,212,160,.08)}
+  .flow .rl.ai-l{color:var(--accent-2)}
+  .lab{font-size:.78rem;color:var(--accent-2);margin:8px 0 12px}
+  .beyond{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .beyond div{font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+  .beyond .mid{grid-column:1 / -1;text-align:center;font-weight:700;background:rgba(110,168,255,.1);border-color:rgba(110,168,255,.35)}
+  @media(max-width:520px){.flow{grid-template-columns:repeat(4,1fr)}.flow .rl{grid-column:1 / -1}.flow .corner{display:none}}
+
+  .loop{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+  .node{text-align:center;border-radius:10px;padding:12px 8px;font-size:.82rem}
+  .node b{display:block;font-size:.95rem}
+  .n-ex{border:1px solid rgba(110,168,255,.4);background:rgba(110,168,255,.08)}
+  .n-cx{border:1px solid rgba(255,196,107,.4);background:rgba(255,196,107,.08)}
+  .links{font-size:.72rem;color:var(--accent-2);text-align:center;line-height:1.5}
+  .cap{text-align:center;font-size:.76rem;font-weight:700;margin:8px 0 14px}
+  .cap.good{color:var(--accent-2)} .cap.bad{color:var(--red)}
+  .cycle{display:grid;grid-template-columns:1fr 28px 1fr;gap:4px;align-items:center;justify-items:center;
+         font-size:.78rem;max-width:340px;margin:0 auto}
+  .cycle .s{width:100%;text-align:center;border:1px solid rgba(255,138,138,.4);background:rgba(255,138,138,.08);border-radius:8px;padding:7px 8px}
+  .cycle .a{color:var(--red);font-weight:700}
+
+  /* Activity 6 */
+  ol.take{list-style:none;counter-reset:t;max-width:72ch}
+  ol.take li{counter-increment:t;position:relative;padding-left:44px;color:#c9c9d3}
+  ol.take li + li{margin-top:16px}
+  ol.take li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:0;font-weight:800;color:var(--accent-2);font-size:.9rem}
+  ol.take b{color:var(--text)}
+
+  footer{padding:40px 0 54px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+
+  .avatar-big{width:102px;height:102px;border-radius:22px;display:grid;place-items:center;flex-shrink:0;
+              font-weight:800;font-size:2rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+
+  /* Task 2 option A */
+  .optA{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+  .optA .root{text-align:center;margin-bottom:6px}
+  .optA .root span{display:inline-block;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid rgba(0,212,160,.4);background:rgba(0,212,160,.08)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+  .down{text-align:center;color:var(--muted);line-height:1.4}
+  .box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-size:.88rem}
+  .box b{display:block;color:var(--text)}
+  .box span{color:var(--muted);font-size:.82rem}
+  .ex-box{border:1px solid rgba(108,92,231,.4);background:rgba(108,92,231,.08);border-radius:10px;padding:12px 14px;font-size:.86rem}
+  .ex-box b{display:block;margin-bottom:4px}
+  .ex-box ul{padding-left:18px;color:#c9c9d3}
+  .opt-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+
+  /* Task 3 */
+  dl.paper{display:grid;grid-template-columns:150px 1fr;gap:14px 22px;max-width:900px}
+  dl.paper dt{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);padding-top:3px}
+  dl.paper dd{color:#c9c9d3}
+  dl.paper dd p + p{margin-top:10px}
+  dl.paper ol{padding-left:18px}
+  @media(max-width:640px){dl.paper{grid-template-columns:1fr;gap:4px}dl.paper dd{margin-bottom:12px}}
+
+  /* Questions */
+  ol.qs{list-style:none;counter-reset:q;max-width:72ch}
+  ol.qs li{counter-increment:q;position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:#c9c9d3}
+  ol.qs li + li{margin-top:10px}
+  ol.qs li::before{content:"Q" counter(q);position:absolute;left:16px;top:14px;font-weight:800;color:var(--accent-soft)}
+
+  /* Odoo */
+  .odoo{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  @media(max-width:820px){.odoo{grid-template-columns:1fr}}
+  .order{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);min-width:0}
+  .tscroll{overflow-x:auto}
+  .order h4{font-size:1.3rem;font-weight:800;margin-bottom:10px}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.86rem;margin-bottom:14px}
+  .meta span:nth-child(odd){color:var(--muted)}
+  table.lines{width:100%;border-collapse:collapse;font-size:.82rem;min-width:420px}
+  table.lines th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 6px;border-bottom:1px solid var(--line)}
+  table.lines td{padding:8px 6px;border-bottom:1px solid var(--line)}
+  table.lines .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .totals{margin-top:12px;margin-left:auto;max-width:240px;font-size:.86rem;display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-variant-numeric:tabular-nums}
+  .totals .t{font-weight:800;font-size:1rem;color:var(--text)}
+  .log{list-style:none;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+  .log li{position:relative;padding:0 0 14px 22px;font-size:.86rem;color:#c9c9d3}
+  .log li:last-child{padding-bottom:0}
+  .log li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .log time{display:block;font-size:.76rem;font-weight:700;color:var(--accent-2)}
+
+  .loopchain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem}
+  .loopchain .s{border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+  .loopchain .s small{display:block;color:var(--muted);font-size:.72rem}
+  .loopchain.good .s{border-color:rgba(0,212,160,.4);background:rgba(0,212,160,.07)}
+  .loopchain.bad .s{border-color:rgba(255,138,138,.4);background:rgba(255,138,138,.07)}
+  .loopchain .a{font-weight:700}
+  .loopchain.good .a{color:var(--accent-2)} .loopchain.bad .a{color:var(--red)}
+  .qa{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px;font-size:.88rem}
+  .qa .a2 + .q{margin-top:6px}
+  .qa .q{font-weight:700;border-radius:10px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line)}
+  .qa .a2{border-radius:10px;padding:10px 12px;color:#c9c9d3}
+  .qa .a2.g{border:1px solid rgba(0,212,160,.35);background:rgba(0,212,160,.06)}
+  .qa .a2.r{border:1px solid rgba(255,138,138,.35);background:rgba(255,138,138,.06)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:#c9c9d3}
+  .chips span b{color:var(--text)}
+  .bones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:640px){.bones{grid-template-columns:1fr 1fr}}
+  .bones div{font-size:.8rem;font-weight:700;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px}
+  .bones div.hot{border-color:rgba(255,138,138,.45);background:rgba(255,138,138,.08);color:#ffd6d6}
+  .bones div small{display:block;font-weight:500;font-size:.7rem;color:var(--muted)}
+  .subq{font-size:.82rem;color:var(--muted);margin:-8px 0 12px}
+  .dg h5{font-size:.8rem;font-weight:700;margin:14px 0 8px;color:var(--muted);letter-spacing:.04em}
+  .sources{list-style:none;font-size:.84rem;color:#c9c9d3;max-width:80ch}
+  .sources li{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .sources li:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span>NASSA</a>
+    <a class="back" href="index.html#individual">← Back to team page</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="profile">
+      <div class="avatar-big" aria-hidden="true">SH</div>
+      <div>
+        <span class="pill">Individual work area · Team 5</span>
+        <h1>Siem Hoogma</h1>
+        <p class="role">Marketing &amp; Sales Manager</p>
+        <div class="facts">
+          <span class="fact"><b>Group</b> 5</span>
+          <span class="fact"><b>Studies</b> Commercial Economics (Marketing Management)</span>
+          <span class="fact"><b>Country</b> The Netherlands</span>
+        </div>
+      </div>
+    </div>
+    <p class="lede">My individual activities for Senior Management &amp; Information Technologies, in course order: mind maps, a position paper, a hospital IT case in four questions, and reflections on AI governance and the AI debate.</p>
+    <div class="jump">
+      <a href="#s1">01 Course mind map</a>
+      <a href="#s2">02 Capability vs constraints</a>
+      <a href="#s3">03 Hospital IT case</a>
+      <a href="#s4">04 AI governance</a>
+      <a href="#s5">05 AI debate</a>
+      <a href="#s6">06 Debate mind map</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Activity 1 -->
+  <article class="activity" id="s1">
+    <div class="a-head"><span class="a-num">Activity 1</span><span class="a-type">Mind map</span></div>
+    <h2>Course overview</h2>
+    <div class="mm-center">Senior Management and Information Technologies</div>
+    <div class="mm wide">
+      <div class="branch" style="--c:#8fd65c">
+        <h4>Course objectives</h4>
+        <ul><li>ICT Management Introduction</li><li>Impact of New ICT Paradigms</li><li>Socio-Technical Approach</li></ul>
+        <h4 style="margin-top:16px;color:var(--amber)">Learning outcomes</h4>
+        <ul><li>Ethics &amp; Social Responsibility</li><li>Innovation &amp; Creativity</li><li>Teamwork &amp; Leadership</li><li>Effective Communication</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--amber)">
+        <h4>Assessment</h4>
+        <ul>
+          <li>Components
+            <ul><li>Academic Work – 20%</li><li>Practical Tests – 40%</li><li>Project – 40%</li></ul>
+          </li>
+          <li>Academic Integrity</li>
+        </ul>
+        <h4 style="margin-top:16px;color:var(--pink)">Teaching &amp; tools</h4>
+        <ul><li>Methodologies</li><li>Digital Tools</li></ul>
+        <h4 style="margin-top:16px;color:#ff7a5c">Recommended prior knowledge</h4>
+      </div>
+      <div class="branch" style="--c:var(--blue)">
+        <h4>Course overview</h4>
+        <ul><li>Credits &amp; Degree</li><li>Type &amp; Module</li><li>Coordinator &amp; Dept.</li></ul>
+        <h4 style="margin-top:16px;color:var(--accent-soft)">Course content: key topics</h4>
+        <ul><li>Information Systems in Business</li><li>Organizations &amp; Strategy</li><li>ICT Regulation &amp; Self-Regulation</li><li>IT Infrastructure</li><li>Cybersecurity</li><li>Applications of Information Systems</li></ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- Activity 2 -->
+  <article class="activity" id="s2">
+    <div class="a-head"><span class="a-num">Activity 2</span><span class="a-type">Mind map + position</span></div>
+    <h2>Capability vs. constraints: AI is moving faster than we can control it</h2>
+
+    <h3>Mind map</h3>
+    <div class="mm-center">Capability layer: Big Data + GenAI vs. rules</div>
+    <div class="mm wide">
+      <div class="branch" style="--c:var(--accent-2)">
+        <h4>Big Data &amp; Analytics</h4>
+        <ul><li>Volume · velocity · variety</li><li>Descriptive → predictive → prescriptive</li><li>Needs cloud + IoT underneath</li><li>Forecasting, pricing, credit scoring</li></ul>
+        <h4 style="margin-top:16px">Generative AI</h4>
+        <ul><li>Trained on massive data</li><li>Content &amp; chats almost free</li><li>New models released super fast</li><li>Hallucination, bias, IP</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--accent-soft)">
+        <h4>Management levers</h4>
+        <ul><li>Cost-to-serve ↓, speed ↑</li><li>Personalisation at scale</li><li>BUT: data basics often missing</li><li>Jobs &amp; skills shift → human + AI</li></ul>
+        <h4 style="margin-top:16px;color:var(--pink)">Too fast to control?</h4>
+        <ul><li>Models spot when they are tested</li><li>Tests before release less reliable</li><li>Open weights can't be recalled</li><li>Safeguards easy to remove</li><li>Risk management mostly voluntary</li></ul>
+      </div>
+      <div class="branch" style="--c:#ff7a5c">
+        <h4>GDPR</h4>
+        <ul><li>Art. 5: minimise, purpose limit</li><li>Art. 6: consent vs. legit. interest</li><li>Art. 22: right to a human</li><li>Omnibus wants to loosen it</li></ul>
+        <h4 style="margin-top:16px">EU AI Act</h4>
+        <ul><li>Risk tiers (banned → minimal)</li><li>GPAI rules since Aug 2025</li><li>Chatbot transparency Aug 2026</li><li>High-risk delayed → Dec 2027</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--red)">
+        <h4>Case: Klarna</h4>
+        <ul><li>2024: AI = work of 700 agents</li><li>Resolution 11 → &lt;2 min</li><li>2025: quality ↓ → humans back</li><li>Steer on CSAT, not only cost</li><li>Humans for disputes &amp; credit</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--accent)">
+        <h4>Case: Meta</h4>
+        <ul><li>2024: EU training paused</li><li>2025: starts OK via opt-out</li><li>Legal basis = strategic asset</li><li>Trust risk with user data</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--amber)">
+        <h4>My take: AI moves faster than we can control it</h4>
+        <ul><li>Not anti-AI, but:</li><li>Independent tests BEFORE release</li><li>No more delays + binding incident reporting</li></ul>
+        <h4 style="margin-top:16px;color:var(--muted)">From my internship (Porsche Consulting)</h4>
+        <ul><li>AI gets rolled out before the data basics in operations are even there</li></ul>
+      </div>
+    </div>
+
+    <h3>Methodology</h3>
+    <p class="small">AI research (September 2026) on the capability layer against GDPR and the EU AI Act: legal texts, the International AI Safety Report 2026, recent news and two company cases (Klarna, Meta), plus one observation from my internship. I used Claude (Cowork) to search for sources, structure the mind map and draft the text. I checked the facts against the original sources, drafted the opinion myself, and had it polished by Claude.</p>
+
+    <h3>My position</h3>
+    <div class="quote"><p><strong>AI is developing faster than we can control it, and the rules are too weak to slow it down.</strong></p></div>
+    <ol class="take" style="margin-top:16px">
+      <li><b>Even the developers are alarmed.</b> In September 2026 Evan Hubinger, head of Alignment Science at Anthropic, put the risk of AI wiping out humanity within ten years at over 10%. CEO Dario Amodei estimates a 25% chance that things go “really, really badly” and called for slowing down model development (Axios, 2026; Spokesman-Review, 2026).</li>
+      <li><b>Control is slipping.</b> Models increasingly recognise when they are being tested, and released open models cannot be recalled (Bengio et al., 2026).</li>
+      <li><b>The EU is slowing down, not catching up.</b> High-risk rules were delayed to December 2027 (Gibson Dunn, 2026). Companies move just as fast: Klarna had to bring humans back after replacing agents with AI (CX Dive, 2025).</li>
+    </ol>
+
+    <h3>What I would change</h3>
+    <p class="text"><b>Independent testing before release</b> for powerful models, and no further delays of the AI Act.</p>
+
+    <h3>Sources</h3>
+    <ul class="sources">
+      <li>Axios (2026, September 9). AI's extinction debate breaks containment.</li>
+      <li>Bengio, Y. et al. (2026). International AI Safety Report 2026.</li>
+      <li>CX Dive (2025). Klarna changes its AI tune and again recruits humans for customer service.</li>
+      <li>European Union (2016). Regulation (EU) 2016/679, General Data Protection Regulation.</li>
+      <li>European Union (2024). Regulation (EU) 2024/1689, Artificial Intelligence Act.</li>
+      <li>Gibson Dunn (2026). EU AI Act Omnibus agreement: postponed high-risk deadlines and other key changes.</li>
+      <li>Spokesman-Review (2026, September 12). Amodei, Altman, Musk call for slowing development of AI models.</li>
+    </ul>
+  </article>
+
+  <!-- Activity 3 -->
+  <article class="activity" id="s3">
+    <div class="a-head"><span class="a-num">Activity 3</span><span class="a-type">Four diagrams</span></div>
+    <h2>IT in a hospital: four questions</h2>
+    <div class="diagrams">
+      <div class="dg">
+        <h4>Q1 · The context: biggest challenges when implementing an IT system</h4>
+        <p class="subq">Regular company vs. hospital, where a delay can put a patient's life at risk.</p>
+        <div class="cols3">
+          <div class="k-blue"><div class="colh">Regular company only</div>
+            <div class="chip">ROI &amp; time-to-market pressure</div><div class="chip">Downtime = lost revenue</div><div class="chip">“Fail fast” is acceptable</div><div class="chip">Competitive differentiation</div><div class="chip">Fewer, more homogeneous stakeholders</div><div class="chip">Mostly generic regulation</div></div>
+          <div class="k-purple"><div class="colh">Shared by both</div>
+            <div class="chip">Resistance to change</div><div class="chip">Poor requirements</div><div class="chip">Data migration &amp; quality</div><div class="chip">Integration with legacy systems</div><div class="chip">Budget &amp; schedule overruns</div><div class="chip">Too little training &amp; support</div><div class="chip">Vendor dependence / lock-in</div><div class="chip">Weak communication</div></div>
+          <div class="k-red"><div class="colh">Hospital-specific</div>
+            <div class="chip strong">Patient safety</div><div class="chip">24/7 operation</div><div class="chip">Strict regulation &amp; accreditation</div><div class="chip">Complex integration</div><div class="chip">Many stakeholders, different priorities</div><div class="chip">Staff shortages &amp; shift work</div><div class="chip">Public procurement &amp; tight budgets</div><div class="chip">Clinical culture</div></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="note"><b>Common thread:</b> most shared challenges are about people &amp; communication, not technology (see Q2).</div>
+      </div>
+
+      <div class="dg">
+        <h4>Q2 · Root cause: technical vs. people</h4>
+        <p class="subq">Fishbone: why is a large IT project (e.g. a hospital LIS) delayed or over budget?</p>
+        <div class="bones">
+          <div>Technology<small>often a symptom</small></div><div>Data<small>often a symptom</small></div><div>Process &amp; method<small>contributing cause</small></div>
+          <div class="hot">People<small>root cause</small></div><div class="hot">Communication<small>root cause</small></div><div class="hot">Leadership &amp; governance<small>root cause</small></div>
+        </div>
+        <div class="arrow" aria-hidden="true" style="margin:8px 0">↓</div>
+        <div class="effect">Effect: large IT project delayed or over budget</div>
+        <div class="spacer"></div>
+        <div class="note"><b>Conclusion:</b> the technology decides if a project CAN work; people &amp; communication decide if it DOES.</div>
+      </div>
+
+      <div class="dg">
+        <h4>Q3 · The future with AI: Laboratory Information Systems (LIS) and beyond</h4>
+        <p class="lab"><b>Changing human role:</b> from repetitive checking &amp; data entry → supervising the AI, handling exceptions, advising clinicians (human-in-the-loop).</p>
+        <h5>Conditions &amp; risks</h5>
+        <div class="chips"><span><b>Data quality &amp; interoperability</b></span><span><b>Explainability</b></span><span><b>Regulation:</b> EU AI Act, IVDR, GDPR</span><span><b>Bias &amp; local validation</b></span><span><b>People &amp; skills</b></span></div>
+        <h5>Expected impact</h5>
+        <div class="chips"><span>Turnaround time ↓</span><span>Pre-analytical errors ↓</span><span>Routine validation workload ↓</span><span>Earlier detection of deterioration</span><span>Cost per test ↓</span></div>
+        <h5>Beyond healthcare: AI in business systems</h5>
+        <div class="beyond" style="grid-template-columns:1fr 1fr">
+          <div><b>ERP &amp; supply chain:</b> demand forecasting, autonomous replenishment, optimised production planning</div>
+          <div><b>Finance &amp; controlling:</b> anomaly &amp; fraud detection, automated invoice matching &amp; closing</div>
+          <div><b>CRM &amp; sales:</b> predictive lead scoring, churn prediction, personalised offers</div>
+          <div><b>HR:</b> skills matching, workforce planning, personalised learning</div>
+          <div><b>Customer service:</b> AI agents available 24/7, automatic routing &amp; summarising of cases</div>
+          <div><b>Operations &amp; manufacturing:</b> predictive maintenance, visual quality control, digital twins</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="note"><b>Common pattern (same as in the LIS):</b> from systems of record → systems of action. Software stops only storing data and starts predicting, recommending and, with AI agents, acting. People move from data entry to judgement and exception handling. The lesson from the lab applies everywhere: data quality and people's trust come first.</div>
+      </div>
+
+      <div class="dg">
+        <h4>Q4 · The leadership dilemma: CX vs. EX</h4>
+        <p class="subq">Causal loop: how employee experience (EX) and customer experience (CX) feed each other. In a hospital lab, the internal team is lab technicians &amp; biologists; the customers are clinicians and patients.</p>
+        <h5 style="color:var(--accent-2)">R1 · Virtuous cycle</h5>
+        <div class="loopchain good">
+          <span class="s">EX<small>usable tools &amp; manageable workload</small></span><span class="a">→</span>
+          <span class="s">Engaged, confident staff</span><span class="a">→</span>
+          <span class="s">Faster, error-free service</span><span class="a">→</span>
+          <span class="s">CX<small>satisfied clinicians &amp; patients</small></span><span class="a">→</span>
+          <span class="s">Trust, reputation &amp; budget</span><span class="a">→</span>
+          <span class="s">Investment<small>in systems, training &amp; people</small></span><span class="a">↺</span>
+        </div>
+        <h5 style="color:var(--red)">R2 · Vicious cycle</h5>
+        <div class="loopchain bad">
+          <span class="s">CX-only push<small>new features &amp; promises, EX ignored</small></span><span class="a">→</span>
+          <span class="s">More workload</span><span class="a">→</span>
+          <span class="s">Burnout &amp; turnover</span><span class="a">→</span>
+          <span class="s">Errors &amp; delays</span><span class="a">→</span>
+          <span class="s">CX ↓</span>
+        </div>
+        <div class="qa">
+          <div class="q">Where should a leader start?</div>
+          <div class="a2 g"><b>Start with EX, steered by CX.</b> Use the CX goal as the “why” (what patients &amp; clinicians need), but begin execution with the internal team: they deliver the experience, and only a team that is not overloaded can absorb a transformation.</div>
+          <div class="q">Improve one while ignoring the other?</div>
+          <div class="a2 r"><b>Short term: maybe</b> (heroic effort, overtime). <b>Long term: no.</b> Loop R2 wears the team down and pulls CX back down. EX without CX is just comfort; CX without EX is not sustainable.</div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Activity 4 -->
+  <article class="activity" id="s4">
+    <div class="a-head"><span class="a-num">Activity 4</span><span class="a-type">Reflection</span></div>
+    <h2>AI governance</h2>
+    <div class="text">
+      <p>AI governance means having rules and responsibilities so that AI is used in a fair, safe and open way. As a future leader, I do not see governance as something that slows us down. I see it as the basis for trust, because AI moves faster than we can control it. That is why I want to use new technology with courage, but also with independent tests before it is released and with people who stay responsible in the end.</p>
+      <p>So I personally think it is a useful and practical book for leaders. It shows that governance is something a company builds step by step, not a one-time check. It made me believe even more that good governance and innovation can work together.</p>
+    </div>
+  </article>
+
+  <!-- Activity 5 -->
+  <article class="activity" id="s5">
+    <div class="a-head"><span class="a-num">Activity 5</span><span class="a-type">Debate</span></div>
+    <h2>The AI debate: does AI hurt our critical thinking?</h2>
+    <div class="text">
+      <p>During the debate, there were different opinions about whether AI has a negative effect on our critical thinking. Some people agreed with the paper, while others disagreed. Although the discussion sometimes moved away from the main topic, I continued to support the paper's position.</p>
+      <p>Our main argument was that AI can reduce critical thinking because it makes finding answers very easy. In the past, we had to search for information, compare different sources and make our own conclusions. With AI, many of these steps are already done for us. This can mean that we practice our own thinking skills less.</p>
+      <p>The other side argued that AI can also be useful. It can explain difficult topics in a simple way and save time, which allows us to focus on other tasks. I agree with these points and believe that AI can be a helpful learning tool.</p>
+      <p>However, I still think the way we use AI is important. Especially for young people, relying too much on quick answers can make it harder to develop critical thinking skills. Therefore, I believe AI can be both helpful and harmful. The main question is not whether we should use AI, but whether we use it to support our thinking or to think for us.</p>
+    </div>
+  </article>
+
+  <!-- Activity 6 -->
+  <article class="activity" id="s6">
+    <div class="a-head"><span class="a-num">Activity 6</span><span class="a-type">Mind map</span></div>
+    <h2>LLMs as a Mental Virus: the class takeaways</h2>
+    <div class="mm-center">LLMs as a Mental Virus (AI &amp; thinking skills)</div>
+    <div class="mm wide">
+      <div class="branch" style="--c:var(--red)">
+        <h4>Dangers</h4>
+        <ul><li>Over-reliance and a passive mind</li><li>AI does the thinking for us</li><li>Weaker reasoning / “mental laziness”</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--amber)">
+        <h4>Youth &amp; learning</h4>
+        <ul><li>Younger users are most vulnerable</li><li>Critical thinking is still forming</li><li>Parents and teachers must guide</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--accent-soft)">
+        <h4>A balanced view</h4>
+        <ul><li>Both camps have a point</li><li>Mental decline or natural progress?</li><li>AI and old media are both biased</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--blue)">
+        <h4>AI as an instrument</h4>
+        <ul><li>The effect depends on our usage</li><li>It assists thinking, never replaces it</li><li>Stay active: ask, check and cross-check sources</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--accent-2)">
+        <h4>Advantages</h4>
+        <ul><li>Clarifies difficult topics (like a tutor)</li><li>Saves time and raises efficiency</li><li>Helps structure ideas and notes</li></ul>
+      </div>
+      <div class="branch" style="--c:#ff7a5c">
+        <h4>Accountability &amp; oversight</h4>
+        <ul><li>The user is accountable, not the tool</li><li>People decide the key choices</li><li>Laws to limit harmful misuse</li></ul>
+      </div>
+    </div>
+    <div class="note" style="max-width:80ch"><b>Note:</b> I used Claude to build the basic structure of the map quickly. First, I copied and pasted all my classmates' takeaways from the debate by hand. I could have automated this, but every student wrote their opinion in a different way (some as pictures, some as text in cells), so it was hard for an AI to know where to look. Then I asked Claude to find the most obvious concepts and the possible links between them. After that, I filled the boxes with the matching concepts and grouped them into common sections, so the map is easier to read.</div>
+  </article>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="yr"></span> NASSA — Senior Management &amp; Information Technologies</span>
+    <a class="back" href="index.html#individual">← Back to team page</a>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
