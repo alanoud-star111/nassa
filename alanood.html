@@ -88,6 +88,10 @@
   .branch ul{list-style:none;font-size:.88rem;color:#c9c9d3}
   .branch li{padding:4px 0;border-bottom:1px dashed var(--line)}
   .branch li:last-child{border-bottom:0}
+  .mm.wide{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){.mm.wide{grid-template-columns:1fr}}
+  .branch.full{grid-column:1 / -1}
+  .branch b{color:var(--text);font-weight:600}
   .branch ul ul{margin:4px 0 2px 12px;color:var(--muted);font-size:.84rem}
   .branch ul ul li{border-bottom:0;padding:2px 0}
   .branch ul ul li::before{content:"– "}
@@ -202,7 +206,7 @@
         </div>
       </div>
     </div>
-    <p class="lede">My individual activities for Senior Management &amp; Information Technologies: a mind map, a position piece, diagrams and short reflections, in the order we did them in class.</p>
+    <p class="lede">My individual activities for Senior Management &amp; Information Technologies: mind maps, a position piece, diagrams and short reflections, in the order we did them in class.</p>
     <div class="jump">
       <a href="#a1">01 Teaching guide</a>
       <a href="#a2">02 Data &amp; AI value</a>
@@ -264,8 +268,83 @@
 
   <!-- Activity 2 -->
   <article class="activity" id="a2">
-    <div class="a-head"><span class="a-num">Activity 2</span><span class="a-date">15 Sep 2026</span><span class="a-type">Position + examples</span></div>
-    <h2>Business models: data &amp; AI value creation</h2>
+    <div class="a-head"><span class="a-num">Activity 2</span><span class="a-date">15 Sep 2026</span><span class="a-type">Mind map + position</span></div>
+    <h2>Business models layer: data &amp; AI value creation</h2>
+
+    <h3>Mind map</h3>
+    <div class="mm-center">Business Models Layer: Data &amp; AI Value Creation</div>
+    <div class="mm wide">
+      <div class="branch" style="--c:#ffb35c">
+        <h4>What the layer is</h4>
+        <ul>
+          <li>Personalization and recommendation engines</li>
+          <li>Algorithmic / dynamic pricing</li>
+          <li>GenAI customer-facing assistants</li>
+          <li>Data-as-a-product monetization</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:#8fd65c">
+        <h4>Capability: GenAI and Big Data</h4>
+        <ul>
+          <li>Hyper-personalization from behavioural and transactional data</li>
+          <li>GenAI assistants replacing or augmenting service functions</li>
+          <li>Real-time, algorithmic pricing</li>
+          <li>Data itself packaged and sold as a product</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--accent-soft)">
+        <h4>Constraint: GDPR and the EU AI Act</h4>
+        <ul>
+          <li>GDPR: lawful basis, consent, data minimization, cross-border transfers</li>
+          <li>EU AI Act: four risk tiers, unacceptable / high / limited / minimal</li>
+          <li>Unacceptable tier: untargeted biometric scraping banned outright</li>
+          <li>Limited-risk tier: must disclose the user is talking to AI</li>
+          <li>Phasing in through 2027</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--blue)">
+        <h4>My position: constraint as a design parameter</h4>
+        <ul>
+          <li>Built in from the start, not a cost litigated after the model ships</li>
+          <li>Compliance-by-design: consent capture and data minimization in the roadmap</li>
+          <li>Consent-based monetization: an honest paid tier beats a disguised data tier</li>
+          <li>Risk-tiered rollout: classify each GenAI feature before shipping</li>
+          <li>Human-in-the-loop governance on customer-facing AI decisions</li>
+          <li>Capability still pursued hard, through architecture that assumes the constraint</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--amber)">
+        <h4>Example 1: Meta (adapted, at a cost)</h4>
+        <ul>
+          <li>Model: ad targeting built on large-scale behavioural profiling</li>
+          <li>EUR 1.2bn GDPR fine (2023) over EU–US data transfers</li>
+          <li>Forced into a pay-or-consent redesign of the EU ad model</li>
+          <li>EUR 200m DMA fine (2025): redesign judged not a genuine free alternative</li>
+          <li><b>Managerial implication:</b> retrofitting compliance onto a live capability-first model is slow and expensive, and years on still does not end the exposure</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--pink)">
+        <h4>Example 2: Clearview AI (excluded from market)</h4>
+        <ul>
+          <li>Model: scraping public images to sell biometric matching</li>
+          <li>EUR 20m fine, Italy (Garante, 2022)</li>
+          <li>EUR 30.5m fine approx., Netherlands DPA (2024)</li>
+          <li>Untargeted facial scraping sits in the AI Act's prohibited tier</li>
+          <li><b>Managerial implication:</b> a model with no compliant path does not get fined into shape, it loses the EU market outright. Constraint was a go/no-go gate, not a cost to manage</li>
+        </ul>
+      </div>
+      <div class="branch full" style="--c:#ff7a5c">
+        <h4>Sources and method</h4>
+        <ul>
+          <li>Method: secondary research, EU regulator primary sources cross-checked against press</li>
+          <li>EDPB: Italian SA fines Clearview AI EUR 20 million (2022)</li>
+          <li>Library of Congress Global Legal Monitor: Netherlands fines Clearview AI (2024)</li>
+          <li>EDRi and Business &amp; Human Rights Centre: EUR 1.2bn GDPR fine for Meta (2023)</li>
+          <li>The Register: Meta EUR 200m DMA fine over pay-or-consent (2025)</li>
+          <li>artificialintelligenceact.eu: high-level summary of the AI Act risk tiers</li>
+        </ul>
+      </div>
+    </div>
 
     <h3>My position</h3>
     <div class="quote"><p>The balance should sit with constraint treated as a <strong>design parameter from the start</strong>, not a cost litigated after the fact. Capability should still be pursued aggressively — the evidence below argues for architecture that assumes the constraint, not for scaling capability back.</p></div>
