@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maria Ines Lonzoy Bardales — NASSA individual work</title>
+<meta name="description" content="Individual work of Maria Ines Lonzoy Bardales (NASSA, Team 5) for Senior Management & Information Technologies: seven course tasks." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --surface:#121219;
+    --surface-2:#191922;
+    --line:#26262f;
+    --text:#f4f4f6;
+    --muted:#9a9aa8;
+    --accent:#6c5ce7;
+    --accent-soft:#b7acff;
+    --accent-2:#00d4a0;
+    --pink:#ff7aa8;
+    --blue:#6ea8ff;
+    --red:#ff8a8a;
+    --amber:#ffc46b;
+    --radius:18px;
+    --max:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);
+       -webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  @media(max-width:600px){.wrap{padding:0 16px}}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+      background:rgba(10,10,15,.8);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;text-decoration:none}
+  .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+  .back{font-size:.9rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .back:hover{color:var(--text)}
+
+  header.hero{position:relative;overflow:hidden;padding:72px 0 64px;border-bottom:1px solid var(--line)}
+  header.hero::before{content:"";position:absolute;inset:-40% 15% auto -10%;height:620px;
+    background:radial-gradient(45% 45% at 28% 40%,rgba(108,92,231,.34),transparent 70%),
+               radial-gradient(40% 40% at 72% 28%,rgba(0,212,160,.2),transparent 70%);
+    filter:blur(8px);pointer-events:none}
+  .profile{position:relative;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+  .photo{width:102px;height:140px;border-radius:16px;object-fit:cover;border:1px solid var(--line);
+         background:#fff;flex-shrink:0}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+        background:var(--surface);padding:6px 13px;border-radius:999px;font-size:.74rem;
+        color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:14px 0 6px}
+  .role{color:var(--accent-2);font-weight:600}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .fact{font-size:.82rem;padding:6px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+  .fact b{color:var(--text);font-weight:600}
+  .lede{position:relative;color:var(--muted);max-width:64ch;margin-top:28px;font-size:1.05rem}
+  .jump{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .jump a{font-size:.8rem;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;
+          background:rgba(108,92,231,.14);color:var(--accent-soft);border:1px solid rgba(108,92,231,.28)}
+  .jump a:hover{border-color:var(--accent)}
+
+  main{padding:56px 0 30px}
+  .activity{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+            padding:30px;margin-bottom:22px;scroll-margin-top:84px}
+  @media(max-width:600px){.activity{padding:20px 16px}}
+  .a-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+  .a-num{font-size:.76rem;font-weight:800;letter-spacing:.14em;color:var(--accent-2);text-transform:uppercase}
+  .a-date{font-size:.82rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+  .a-type{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .activity h2{font-size:clamp(1.3rem,2.6vw,1.65rem);letter-spacing:-.02em;font-weight:800;margin-bottom:18px}
+  .activity h3{font-size:1rem;font-weight:700;margin:24px 0 10px}
+  .activity p{color:#c9c9d3}
+  .activity p + p{margin-top:12px}
+  .text{max-width:72ch}
+
+  /* Activity 1: mind map */
+  .mm-center{display:inline-block;font-weight:700;padding:10px 16px;border-radius:12px;
+             background:var(--surface-2);border:1px solid var(--line);margin-bottom:18px}
+  .mm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.mm{grid-template-columns:1fr}}
+  .branch{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:16px 18px;background:var(--bg)}
+  .branch h4{font-size:.92rem;font-weight:700;color:var(--c);margin-bottom:8px}
+  .branch ul{list-style:none;font-size:.88rem;color:#c9c9d3}
+  .branch li{padding:4px 0;border-bottom:1px dashed var(--line)}
+  .branch li:last-child{border-bottom:0}
+  .mm.wide{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){.mm.wide{grid-template-columns:1fr}}
+  .branch.full{grid-column:1 / -1}
+  .branch b{color:var(--text);font-weight:600}
+  .branch ul ul{margin:4px 0 2px 12px;color:var(--muted);font-size:.84rem}
+  .branch ul ul li{border-bottom:0;padding:2px 0}
+  .branch ul ul li::before{content:"– "}
+
+  /* Callouts */
+  .quote{border-left:3px solid var(--accent-2);background:rgba(0,212,160,.07);border-radius:0 12px 12px 0;padding:16px 18px;max-width:72ch}
+  .quote strong{color:var(--accent-2)}
+  .note{border:1px solid rgba(255,196,107,.35);background:rgba(255,196,107,.08);border-radius:12px;padding:12px 16px;
+        font-size:.9rem;color:#e9dcc6;margin-top:16px}
+  .note b{color:var(--amber)}
+
+  /* Activity 2: examples */
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.ex{grid-template-columns:1fr}}
+  .excard{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+  .excard h4{font-size:1.02rem;font-weight:700}
+  .verdict{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:2px 0 8px}
+  .v-amber{color:var(--amber)} .v-red{color:var(--red)}
+  .fine{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--text);margin-bottom:8px}
+  .excard p{font-size:.88rem}
+  .impl{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .impl span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .small{font-size:.86rem;color:var(--muted)!important;max-width:72ch}
+
+  /* Activity 3: diagrams */
+  .diagrams{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:880px){.diagrams{grid-template-columns:1fr}}
+  .dg{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);display:flex;flex-direction:column}
+  .dg h4{font-size:.95rem;font-weight:700;margin-bottom:14px}
+  .dg .note{margin-top:auto}
+  .dg .spacer{flex:1;min-height:14px}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .colh{font-size:.74rem;font-weight:700;text-align:center;padding:6px 4px;border-radius:8px;margin-bottom:6px}
+  .chip{font-size:.78rem;text-align:center;padding:6px 6px;border-radius:8px;margin-bottom:6px;border:1px solid}
+  .k-blue .colh{background:rgba(110,168,255,.22);color:#cfe0ff}
+  .k-blue .chip{border-color:rgba(110,168,255,.35);background:rgba(110,168,255,.08)}
+  .k-purple .colh{background:rgba(108,92,231,.3);color:#ddd7ff}
+  .k-purple .chip{border-color:rgba(108,92,231,.4);background:rgba(108,92,231,.1)}
+  .k-red .colh{background:rgba(255,138,138,.22);color:#ffd6d6}
+  .k-red .chip{border-color:rgba(255,138,138,.35);background:rgba(255,138,138,.08)}
+  .chip.strong{font-weight:700}
+
+  .fish{display:flex;flex-direction:column;gap:6px}
+  .causes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cause{border:1px solid var(--line);border-radius:10px;padding:10px}
+  .cause b{display:block;font-size:.8rem;margin-bottom:4px}
+  .cause.hot{border-color:rgba(255,138,138,.45);background:rgba(255,138,138,.07)}
+  .cause.hot b{color:var(--red)}
+  .cause ul{list-style:none;font-size:.78rem;color:#c9c9d3}
+  .cause li::before{content:"– ";color:var(--muted)}
+  .effect{font-size:.82rem;font-weight:700;text-align:center;padding:10px;border-radius:10px;
+          border:1px solid rgba(255,138,138,.5);background:rgba(255,138,138,.12);color:#ffd6d6}
+  .arrow{color:var(--muted);text-align:center;font-size:1.2rem}
+
+  .flow{display:grid;grid-template-columns:64px repeat(4,1fr);gap:6px;font-size:.74rem;align-items:stretch}
+  .flow .h{font-weight:700;text-align:center;color:var(--muted);align-self:end}
+  .flow .rl{font-weight:700;display:flex;align-items:center}
+  .flow .c{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;display:flex;align-items:center;justify-content:center}
+  .flow .ai{border-color:rgba(0,212,160,.4);background:rgba(0,212,160,.08)}
+  .flow .rl.ai-l{color:var(--accent-2)}
+  .lab{font-size:.78rem;color:var(--accent-2);margin:8px 0 12px}
+  .beyond{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .beyond div{font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+  .beyond .mid{grid-column:1 / -1;text-align:center;font-weight:700;background:rgba(110,168,255,.1);border-color:rgba(110,168,255,.35)}
+  @media(max-width:520px){.flow{grid-template-columns:repeat(4,1fr)}.flow .rl{grid-column:1 / -1}.flow .corner{display:none}}
+
+  .loop{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+  .node{text-align:center;border-radius:10px;padding:12px 8px;font-size:.82rem}
+  .node b{display:block;font-size:.95rem}
+  .n-ex{border:1px solid rgba(110,168,255,.4);background:rgba(110,168,255,.08)}
+  .n-cx{border:1px solid rgba(255,196,107,.4);background:rgba(255,196,107,.08)}
+  .links{font-size:.72rem;color:var(--accent-2);text-align:center;line-height:1.5}
+  .cap{text-align:center;font-size:.76rem;font-weight:700;margin:8px 0 14px}
+  .cap.good{color:var(--accent-2)} .cap.bad{color:var(--red)}
+  .cycle{display:grid;grid-template-columns:1fr 28px 1fr;gap:4px;align-items:center;justify-items:center;
+         font-size:.78rem;max-width:340px;margin:0 auto}
+  .cycle .s{width:100%;text-align:center;border:1px solid rgba(255,138,138,.4);background:rgba(255,138,138,.08);border-radius:8px;padding:7px 8px}
+  .cycle .a{color:var(--red);font-weight:700}
+
+  /* Activity 6 */
+  ol.take{list-style:none;counter-reset:t;max-width:72ch}
+  ol.take li{counter-increment:t;position:relative;padding-left:44px;color:#c9c9d3}
+  ol.take li + li{margin-top:16px}
+  ol.take li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:0;font-weight:800;color:var(--accent-2);font-size:.9rem}
+  ol.take b{color:var(--text)}
+
+  footer{padding:40px 0 54px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+
+  .avatar-big{width:102px;height:102px;border-radius:22px;display:grid;place-items:center;flex-shrink:0;
+              font-weight:800;font-size:2rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+
+  /* Task 2 option A */
+  .optA{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+  .optA .root{text-align:center;margin-bottom:6px}
+  .optA .root span{display:inline-block;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid rgba(0,212,160,.4);background:rgba(0,212,160,.08)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+  .down{text-align:center;color:var(--muted);line-height:1.4}
+  .box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-size:.88rem}
+  .box b{display:block;color:var(--text)}
+  .box span{color:var(--muted);font-size:.82rem}
+  .ex-box{border:1px solid rgba(108,92,231,.4);background:rgba(108,92,231,.08);border-radius:10px;padding:12px 14px;font-size:.86rem}
+  .ex-box b{display:block;margin-bottom:4px}
+  .ex-box ul{padding-left:18px;color:#c9c9d3}
+  .opt-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+
+  /* Task 3 */
+  dl.paper{display:grid;grid-template-columns:150px 1fr;gap:14px 22px;max-width:900px}
+  dl.paper dt{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);padding-top:3px}
+  dl.paper dd{color:#c9c9d3}
+  dl.paper dd p + p{margin-top:10px}
+  dl.paper ol{padding-left:18px}
+  @media(max-width:640px){dl.paper{grid-template-columns:1fr;gap:4px}dl.paper dd{margin-bottom:12px}}
+
+  /* Questions */
+  ol.qs{list-style:none;counter-reset:q;max-width:72ch}
+  ol.qs li{counter-increment:q;position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:#c9c9d3}
+  ol.qs li + li{margin-top:10px}
+  ol.qs li::before{content:"Q" counter(q);position:absolute;left:16px;top:14px;font-weight:800;color:var(--accent-soft)}
+
+  /* Odoo */
+  .odoo{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  @media(max-width:820px){.odoo{grid-template-columns:1fr}}
+  .order{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);min-width:0}
+  .tscroll{overflow-x:auto}
+  .order h4{font-size:1.3rem;font-weight:800;margin-bottom:10px}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.86rem;margin-bottom:14px}
+  .meta span:nth-child(odd){color:var(--muted)}
+  table.lines{width:100%;border-collapse:collapse;font-size:.82rem;min-width:420px}
+  table.lines th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 6px;border-bottom:1px solid var(--line)}
+  table.lines td{padding:8px 6px;border-bottom:1px solid var(--line)}
+  table.lines .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .totals{margin-top:12px;margin-left:auto;max-width:240px;font-size:.86rem;display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-variant-numeric:tabular-nums}
+  .totals .t{font-weight:800;font-size:1rem;color:var(--text)}
+  .log{list-style:none;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+  .log li{position:relative;padding:0 0 14px 22px;font-size:.86rem;color:#c9c9d3}
+  .log li:last-child{padding-bottom:0}
+  .log li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .log time{display:block;font-size:.76rem;font-weight:700;color:var(--accent-2)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span>NASSA</a>
+    <a class="back" href="index.html#individual">← Back to team page</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="profile">
+      <div class="avatar-big" aria-hidden="true">MI</div>
+      <div>
+        <span class="pill">Individual work area · Team 5</span>
+        <h1>Maria Ines Lonzoy Bardales</h1>
+        <p class="role">Marketing Strategies</p>
+        <div class="facts">
+          <span class="fact"><b>Group</b> 5</span>
+          <span class="fact"><b>Studies</b> Business Administration</span>
+        </div>
+      </div>
+    </div>
+    <p class="lede">My individual tasks for Senior Management &amp; Information Technologies, in course order: from the teaching guide overview to the Odoo dynamic on CRM and automation in companies.</p>
+    <div class="jump">
+      <a href="#t1">01 Teaching guide</a>
+      <a href="#t2">02 Capability visuals</a>
+      <a href="#t3">03 Capability vs constraints</a>
+      <a href="#t4">04 AI debate</a>
+      <a href="#t5">05 Masah's talk</a>
+      <a href="#t6">06 Questions case</a>
+      <a href="#t7">07 Odoo</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Task 1 -->
+  <article class="activity" id="t1">
+    <div class="a-head"><span class="a-num">Task 1</span><span class="a-type">Mind map</span></div>
+    <h2>Teaching guide overview</h2>
+    <div class="mm-center">Teaching Guide Overview: Senior Management &amp; Information Technologies</div>
+    <div class="mm wide">
+      <div class="branch" style="--c:#ff7a5c">
+        <h4>Key idea</h4>
+        <ul>
+          <li>Technology + Management + Organisation = Digital Business</li>
+          <li>Presence in business areas
+            <ul>
+              <li>Business &amp; Operations</li>
+              <li>Management &amp; Strategy</li>
+              <li>ESG &amp; Sustainability</li>
+              <li>Marketing &amp; HR</li>
+              <li>Cybersecurity &amp; Regulations</li>
+              <li>AI and Practical Tools</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--pink)">
+        <h4>Tools, AI ethics &amp; assessment</h4>
+        <ul>
+          <li>Digital tools
+            <ul><li>Miro</li><li>Power BI</li><li>Python</li><li>Notion</li><li>Excel</li></ul>
+          </li>
+          <li>Practical activities
+            <ul><li>Case Studies</li><li>Data Analysis</li><li>Strategic Planning</li></ul>
+          </li>
+          <li>Integrative Project</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--blue)">
+        <h4>Main focus</h4>
+        <ul><li>ICT supporting business decisions</li></ul>
+        <h4 style="margin-top:16px;color:var(--accent-soft)">Course content &amp; framework</h4>
+        <ul>
+          <li>6 core units
+            <ul><li>Business IS</li><li>Strategy</li><li>ICT Regulation</li><li>Infrastructure</li><li>Cybersecurity</li><li>IS Applications</li></ul>
+          </li>
+          <li>Socio-Technical Perspective</li>
+          <li>ESG Integration</li>
+          <li>Feasibility &amp; Impact</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- Task 2 -->
+  <article class="activity" id="t2">
+    <div class="a-head"><span class="a-num">Task 2</span><span class="a-type">Two visual options</span></div>
+    <h2>Capability: Big Data &amp; Generative AI</h2>
+    <p class="small" style="margin-bottom:18px">A visual analysis of the capability layer. I delivered two options to gather different approaches.</p>
+
+    <p class="opt-label">Option A · Diagram</p>
+    <div class="optA">
+      <div class="root"><span>CAPABILITY: Big Data &amp; GenAI</span></div>
+      <div class="two">
+        <div>
+          <div class="down" aria-hidden="true">↓</div>
+          <div class="box"><b>Real-Time Analytics</b><span>Instant customer insights</span></div>
+          <div class="down" aria-hidden="true">↓</div>
+          <div class="ex-box"><b>Example 1: Spotify</b><ul><li>Machine learning recommendations</li><li>Implication: high retention, requires strict user data privacy.</li></ul></div>
+        </div>
+        <div>
+          <div class="down" aria-hidden="true">↓</div>
+          <div class="box"><b>Near-Zero Marginal Cost</b><span>Automated content &amp; support</span></div>
+          <div class="down" aria-hidden="true">↓</div>
+          <div class="ex-box"><b>Example 2: Klarna</b><ul><li>GenAI customer service agent</li><li>Implication: saved $40M, but needs ethical oversight.</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="opt-label" style="margin-top:22px">Option B · Mind map</p>
+    <div class="mm-center">CAPABILITY: Big Data &amp; Generative AI</div>
+    <div class="mm wide">
+      <div class="branch" style="--c:var(--blue)">
+        <h4>Tension position: capability vs. constraints</h4>
+        <ul><li>Should we prioritize fast AI innovation or strict safety/privacy laws?</li></ul>
+        <h4 style="margin-top:16px;color:#ff7a5c">Strong position</h4>
+        <ul><li>Responsible innovation</li></ul>
+        <h4 style="margin-top:16px;color:var(--pink)">General consequences</h4>
+        <ul><li>Balancing innovation speed with compliance and ethical AI use is critical for sustainable growth.</li></ul>
+      </div>
+      <div class="branch" style="--c:var(--accent-soft)">
+        <h4>Business example: Spotify (Big Data &amp; Analytics)</h4>
+        <ul>
+          <li>Processes billions of data points using real-time analytics to build personalized services.</li>
+          <li><b>Managerial implication:</b> user preference data must be anonymized and protected against data leaks, under GDPR.</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--accent-soft)">
+        <h4>Business example: Klarna (Gen AI)</h4>
+        <ul>
+          <li>Deployed an OpenAI-powered assistant doing the work of around 700 full-time agents in the first month.</li>
+          <li><b>Managerial implication:</b> managers drastically reduce operational costs but have workforce restructuring challenges.</li>
+          <li><b>Managerial implication:</b> they must ensure the AI chatbot does not give false financial advice or discriminate under the EU AI Act.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- Task 3 -->
+  <article class="activity" id="t3">
+    <div class="a-head"><span class="a-num">Task 3</span><span class="a-type">Position paper</span></div>
+    <h2>Balancing technological capability with regulatory constraints</h2>
+    <dl class="paper">
+      <dt>Selected layer</dt>
+      <dd>Capability (Big Data &amp; Generative AI)</dd>
+      <dt>Methodology</dt>
+      <dd>I have done my research using corporate case studies (Spotify, Klarna) and European regulatory framework documentation (GDPR, EU AI Act).</dd>
+      <dt>Opinion</dt>
+      <dd>
+        <p>The fast evolution of Information Systems capabilities such as Big Data analytics and Generative AI offers efficiency for businesses. Two big examples are Klarna's AI customer service integration and Spotify's algorithmic personalization. At Klarna they used an AI chatbot to answer customer service questions, which cut the cost of answering customers down to almost $0, while at Spotify, analytics turn raw data into money because users stay subscribed.</p>
+        <p>However, if companies use tech without rules, bad things happen. They might leak private customer data, use biased algorithms, or get massive fines from the government. There should be a balance, because if laws are too strict, companies can't innovate and European businesses will fall behind US/Chinese competitors; and if there are no laws, companies will cheat, leak data, and lose customer trust.</p>
+      </dd>
+      <dt>Conclusion</dt>
+      <dd>Privacy &amp; Governance by Design should be implemented, which means that good managers don't wait for the government to punish them. They build privacy, safety, and rules directly inside the software from Day 1. Following rules builds customer trust and protects the company's reputation!</dd>
+      <dt>Key sources</dt>
+      <dd><ol>
+        <li>European Parliament. (2024). EU AI Act: first regulation on artificial intelligence.</li>
+        <li>Klarna Corporate Communications. (2024). Klarna AI Assistant handles two-thirds of customer service chats.</li>
+        <li>Spotify R&amp;D Engineering Blog. Personalization and Recommendation Engines at Scale.</li>
+      </ol></dd>
+    </dl>
+  </article>
+
+  <!-- Task 4 -->
+  <article class="activity" id="t4">
+    <div class="a-head"><span class="a-num">Task 4</span><span class="a-type">Debate · Moderator</span></div>
+    <h2>AI debate</h2>
+    <div class="text">
+      <p>We had a debate about the use of AI, and I had the honor to be the moderator.</p>
+      <div class="quote" style="margin-top:14px"><p>It depends on how you use it, so we should regulate ourselves, and go further in our research, not only to the objective, so we can learn from it and not become “dumb”.</p></div>
+    </div>
+  </article>
+
+  <!-- Task 5 -->
+  <article class="activity" id="t5">
+    <div class="a-head"><span class="a-num">Task 5</span><span class="a-date">12 Nov 2026</span><span class="a-type">Talk takeaways</span></div>
+    <h2>Masah's talk: two takeaways</h2>
+    <ol class="take">
+      <li><b>AI tools like Alexa, Siri and others are like babies learning.</b> They learn by mistake and by doing, so the more they do and repeat, the more they learn.</li>
+      <li><b>The wolves' hierarchy and influencer marketing.</b> It was very interesting to see how the wolves' hierarchy sets the path for how influencer marketing works, because most individuals get influenced by them.</li>
+    </ol>
+  </article>
+
+  <!-- Task 6 -->
+  <article class="activity" id="t6">
+    <div class="a-head"><span class="a-num">Task 6</span><span class="a-type">Questions case</span></div>
+    <h2>Questions case</h2>
+    <p class="small" style="margin-bottom:16px">Questions about data management and current situations in the world around that topic.</p>
+    <ol class="qs">
+      <li>Think of a company you know well. List five devices or services it depends on that are not computers. Which one would hurt most if it stopped for a day?</li>
+      <li>Nobody stole data in either story, yet both caused major damage. Why do people often equate cybersecurity with “protecting data”? What does that view miss?</li>
+      <li>The second wave hit companies that had been warned 3 weeks earlier. Why do organizations fail to act on warnings? Think about cost, ownership, priorities and “it won't happen to us”.</li>
+    </ol>
+  </article>
+
+  <!-- Task 7 -->
+  <article class="activity" id="t7">
+    <div class="a-head"><span class="a-num">Task 7</span><span class="a-date">24 Nov 2026</span><span class="a-type">Odoo · CRM &amp; sales</span></div>
+    <h2>Odoo task: from quotation to sales order</h2>
+    <p class="small" style="margin-bottom:16px">The Odoo dynamic helped us learn more about CRM and automation in companies. I created a quotation for a customer, emailed it, and confirmed it as a sales order.</p>
+    <div class="odoo">
+      <div class="order">
+        <h4>S00001</h4>
+        <div class="meta">
+          <span>Customer</span><span>Valencia Runners Club</span>
+          <span>Order date</span><span>24 Nov, 16:11</span>
+          <span>Payment terms</span><span>Immediate</span>
+        </div>
+        <div class="tscroll"><table class="lines">
+          <thead><tr><th>Product</th><th class="r">Qty</th><th class="r">Delivered</th><th class="r">Invoiced</th><th class="r">Unit price</th><th class="r">Tax</th><th class="r">Amount</th></tr></thead>
+          <tbody><tr><td>Race Organization Package</td><td class="r">20 h</td><td class="r">12 h</td><td class="r">0</td><td class="r">€50.00</td><td class="r">21%</td><td class="r">€1,000.00</td></tr></tbody>
+        </table></div>
+        <div class="totals">
+          <span>Untaxed amount</span><span>€1,000.00</span>
+          <span>VAT 21%</span><span>€210.00</span>
+          <span class="t">Total</span><span class="t">€1,210.00</span>
+        </div>
+      </div>
+      <ol class="log">
+        <li><time>16:09</time>Sales order created</li>
+        <li><time>16:10</time>Quotation S00001 emailed to the customer, amount €1,210.00</li>
+        <li><time>16:11</time>Quotation confirmed: status changed from Quotation sent to Sales order</li>
+      </ol>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="yr"></span> NASSA — Senior Management &amp; Information Technologies</span>
+    <a class="back" href="index.html#individual">← Back to team page</a>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
