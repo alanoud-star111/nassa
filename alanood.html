@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alanood Altuwaijri — NASSA individual work</title>
+<meta name="description" content="Individual work of Alanood Altuwaijri (NASSA, Team 5) for Senior Management & Information Technologies: mind maps, diagrams and reflections from six class activities." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --surface:#121219;
+    --surface-2:#191922;
+    --line:#26262f;
+    --text:#f4f4f6;
+    --muted:#9a9aa8;
+    --accent:#6c5ce7;
+    --accent-soft:#b7acff;
+    --accent-2:#00d4a0;
+    --pink:#ff7aa8;
+    --blue:#6ea8ff;
+    --red:#ff8a8a;
+    --amber:#ffc46b;
+    --radius:18px;
+    --max:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);
+       -webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  @media(max-width:600px){.wrap{padding:0 16px}}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+      background:rgba(10,10,15,.8);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;text-decoration:none}
+  .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+  .back{font-size:.9rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .back:hover{color:var(--text)}
+
+  header.hero{position:relative;overflow:hidden;padding:72px 0 64px;border-bottom:1px solid var(--line)}
+  header.hero::before{content:"";position:absolute;inset:-40% 15% auto -10%;height:620px;
+    background:radial-gradient(45% 45% at 28% 40%,rgba(108,92,231,.34),transparent 70%),
+               radial-gradient(40% 40% at 72% 28%,rgba(0,212,160,.2),transparent 70%);
+    filter:blur(8px);pointer-events:none}
+  .profile{position:relative;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+  .photo{width:102px;height:140px;border-radius:16px;object-fit:cover;border:1px solid var(--line);
+         background:#fff;flex-shrink:0}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+        background:var(--surface);padding:6px 13px;border-radius:999px;font-size:.74rem;
+        color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:14px 0 6px}
+  .role{color:var(--accent-2);font-weight:600}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .fact{font-size:.82rem;padding:6px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+  .fact b{color:var(--text);font-weight:600}
+  .lede{position:relative;color:var(--muted);max-width:64ch;margin-top:28px;font-size:1.05rem}
+  .jump{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .jump a{font-size:.8rem;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;
+          background:rgba(108,92,231,.14);color:var(--accent-soft);border:1px solid rgba(108,92,231,.28)}
+  .jump a:hover{border-color:var(--accent)}
+
+  main{padding:56px 0 30px}
+  .activity{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+            padding:30px;margin-bottom:22px;scroll-margin-top:84px}
+  @media(max-width:600px){.activity{padding:20px 16px}}
+  .a-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+  .a-num{font-size:.76rem;font-weight:800;letter-spacing:.14em;color:var(--accent-2);text-transform:uppercase}
+  .a-date{font-size:.82rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+  .a-type{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .activity h2{font-size:clamp(1.3rem,2.6vw,1.65rem);letter-spacing:-.02em;font-weight:800;margin-bottom:18px}
+  .activity h3{font-size:1rem;font-weight:700;margin:24px 0 10px}
+  .activity p{color:#c9c9d3}
+  .activity p + p{margin-top:12px}
+  .text{max-width:72ch}
+
+  /* Activity 1: mind map */
+  .mm-center{display:inline-block;font-weight:700;padding:10px 16px;border-radius:12px;
+             background:var(--surface-2);border:1px solid var(--line);margin-bottom:18px}
+  .mm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.mm{grid-template-columns:1fr}}
+  .branch{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:16px 18px;background:var(--bg)}
+  .branch h4{font-size:.92rem;font-weight:700;color:var(--c);margin-bottom:8px}
+  .branch ul{list-style:none;font-size:.88rem;color:#c9c9d3}
+  .branch li{padding:4px 0;border-bottom:1px dashed var(--line)}
+  .branch li:last-child{border-bottom:0}
+  .branch ul ul{margin:4px 0 2px 12px;color:var(--muted);font-size:.84rem}
+  .branch ul ul li{border-bottom:0;padding:2px 0}
+  .branch ul ul li::before{content:"– "}
+
+  /* Callouts */
+  .quote{border-left:3px solid var(--accent-2);background:rgba(0,212,160,.07);border-radius:0 12px 12px 0;padding:16px 18px;max-width:72ch}
+  .quote strong{color:var(--accent-2)}
+  .note{border:1px solid rgba(255,196,107,.35);background:rgba(255,196,107,.08);border-radius:12px;padding:12px 16px;
+        font-size:.9rem;color:#e9dcc6;margin-top:16px}
+  .note b{color:var(--amber)}
+
+  /* Activity 2: examples */
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.ex{grid-template-columns:1fr}}
+  .excard{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+  .excard h4{font-size:1.02rem;font-weight:700}
+  .verdict{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:2px 0 8px}
+  .v-amber{color:var(--amber)} .v-red{color:var(--red)}
+  .fine{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--text);margin-bottom:8px}
+  .excard p{font-size:.88rem}
+  .impl{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .impl span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .small{font-size:.86rem;color:var(--muted)!important;max-width:72ch}
+
+  /* Activity 3: diagrams */
+  .diagrams{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:880px){.diagrams{grid-template-columns:1fr}}
+  .dg{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);display:flex;flex-direction:column}
+  .dg h4{font-size:.95rem;font-weight:700;margin-bottom:14px}
+  .dg .note{margin-top:auto}
+  .dg .spacer{flex:1;min-height:14px}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .colh{font-size:.74rem;font-weight:700;text-align:center;padding:6px 4px;border-radius:8px;margin-bottom:6px}
+  .chip{font-size:.78rem;text-align:center;padding:6px 6px;border-radius:8px;margin-bottom:6px;border:1px solid}
+  .k-blue .colh{background:rgba(110,168,255,.22);color:#cfe0ff}
+  .k-blue .chip{border-color:rgba(110,168,255,.35);background:rgba(110,168,255,.08)}
+  .k-purple .colh{background:rgba(108,92,231,.3);color:#ddd7ff}
+  .k-purple .chip{border-color:rgba(108,92,231,.4);background:rgba(108,92,231,.1)}
+  .k-red .colh{background:rgba(255,138,138,.22);color:#ffd6d6}
+  .k-red .chip{border-color:rgba(255,138,138,.35);background:rgba(255,138,138,.08)}
+  .chip.strong{font-weight:700}
+
+  .fish{display:flex;flex-direction:column;gap:6px}
+  .causes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cause{border:1px solid var(--line);border-radius:10px;padding:10px}
+  .cause b{display:block;font-size:.8rem;margin-bottom:4px}
+  .cause.hot{border-color:rgba(255,138,138,.45);background:rgba(255,138,138,.07)}
+  .cause.hot b{color:var(--red)}
+  .cause ul{list-style:none;font-size:.78rem;color:#c9c9d3}
+  .cause li::before{content:"– ";color:var(--muted)}
+  .effect{font-size:.82rem;font-weight:700;text-align:center;padding:10px;border-radius:10px;
+          border:1px solid rgba(255,138,138,.5);background:rgba(255,138,138,.12);color:#ffd6d6}
+  .arrow{color:var(--muted);text-align:center;font-size:1.2rem}
+
+  .flow{display:grid;grid-template-columns:64px repeat(4,1fr);gap:6px;font-size:.74rem;align-items:stretch}
+  .flow .h{font-weight:700;text-align:center;color:var(--muted);align-self:end}
+  .flow .rl{font-weight:700;display:flex;align-items:center}
+  .flow .c{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;display:flex;align-items:center;justify-content:center}
+  .flow .ai{border-color:rgba(0,212,160,.4);background:rgba(0,212,160,.08)}
+  .flow .rl.ai-l{color:var(--accent-2)}
+  .lab{font-size:.78rem;color:var(--accent-2);margin:8px 0 12px}
+  .beyond{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .beyond div{font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+  .beyond .mid{grid-column:1 / -1;text-align:center;font-weight:700;background:rgba(110,168,255,.1);border-color:rgba(110,168,255,.35)}
+  @media(max-width:520px){.flow{grid-template-columns:repeat(4,1fr)}.flow .rl{grid-column:1 / -1}.flow .corner{display:none}}
+
+  .loop{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+  .node{text-align:center;border-radius:10px;padding:12px 8px;font-size:.82rem}
+  .node b{display:block;font-size:.95rem}
+  .n-ex{border:1px solid rgba(110,168,255,.4);background:rgba(110,168,255,.08)}
+  .n-cx{border:1px solid rgba(255,196,107,.4);background:rgba(255,196,107,.08)}
+  .links{font-size:.72rem;color:var(--accent-2);text-align:center;line-height:1.5}
+  .cap{text-align:center;font-size:.76rem;font-weight:700;margin:8px 0 14px}
+  .cap.good{color:var(--accent-2)} .cap.bad{color:var(--red)}
+  .cycle{display:grid;grid-template-columns:1fr 28px 1fr;gap:4px;align-items:center;justify-items:center;
+         font-size:.78rem;max-width:340px;margin:0 auto}
+  .cycle .s{width:100%;text-align:center;border:1px solid rgba(255,138,138,.4);background:rgba(255,138,138,.08);border-radius:8px;padding:7px 8px}
+  .cycle .a{color:var(--red);font-weight:700}
+
+  /* Activity 6 */
+  ol.take{list-style:none;counter-reset:t;max-width:72ch}
+  ol.take li{counter-increment:t;position:relative;padding-left:44px;color:#c9c9d3}
+  ol.take li + li{margin-top:16px}
+  ol.take li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:0;font-weight:800;color:var(--accent-2);font-size:.9rem}
+  ol.take b{color:var(--text)}
+
+  footer{padding:40px 0 54px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span>NASSA</a>
+    <a class="back" href="index.html#individual">← Back to team page</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="profile">
+      <img class="photo" src="alanood.jpg" alt="Photo of Alanood Altuwaijri" width="102" height="140">
+      <div>
+        <span class="pill">Individual work area · Team 5</span>
+        <h1>Alanood Altuwaijri</h1>
+        <p class="role">Communicator &amp; Builder</p>
+        <div class="facts">
+          <span class="fact"><b>Group</b> 5</span>
+          <span class="fact"><b>Bachelor's</b> Management Information Systems</span>
+          <span class="fact"><b>Country</b> Saudi Arabia</span>
+        </div>
+      </div>
+    </div>
+    <p class="lede">My individual activities for Senior Management &amp; Information Technologies: a mind map, a position piece, diagrams and short reflections, in the order we did them in class.</p>
+    <div class="jump">
+      <a href="#a1">01 Teaching guide</a>
+      <a href="#a2">02 Data &amp; AI value</a>
+      <a href="#a3">03 IT in a hospital</a>
+      <a href="#a4">04 AI governance</a>
+      <a href="#a5">05 Cognitive dependence</a>
+      <a href="#a6">06 Masah's talk</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Activity 1 -->
+  <article class="activity" id="a1">
+    <div class="a-head"><span class="a-num">Activity 1</span><span class="a-type">Mind map</span></div>
+    <h2>Teaching guide overview</h2>
+    <div class="mm-center">Teaching Guide Overview: Senior Management &amp; Information Technologies</div>
+    <div class="mm">
+      <div class="branch" style="--c:var(--pink)">
+        <h4>Core focus</h4>
+        <ul>
+          <li>Role of Information Systems &amp; ICT</li>
+          <li>Key concept</li>
+          <li>Formula for digital business</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--accent-soft)">
+        <h4>Course structure &amp; themes</h4>
+        <ul>
+          <li>Six core units
+            <ul>
+              <li>Business Information Systems</li>
+              <li>Strategy</li>
+              <li>ICT Regulation</li>
+              <li>Infrastructure</li>
+              <li>Cybersecurity</li>
+              <li>Information Systems Applications</li>
+            </ul>
+          </li>
+          <li>Socio-technical approach</li>
+          <li>SDG integration</li>
+          <li>Feasibility &amp; impact assessment</li>
+        </ul>
+      </div>
+      <div class="branch" style="--c:var(--blue)">
+        <h4>Areas of application</h4>
+        <ul>
+          <li>Business &amp; operations</li>
+          <li>Management &amp; strategy</li>
+          <li>Marketing &amp; human resources</li>
+          <li>Cybersecurity &amp; compliance</li>
+          <li>ESG &amp; sustainability</li>
+          <li>AI &amp; practical tools</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- Activity 2 -->
+  <article class="activity" id="a2">
+    <div class="a-head"><span class="a-num">Activity 2</span><span class="a-date">15 Sep 2026</span><span class="a-type">Position + examples</span></div>
+    <h2>Business models: data &amp; AI value creation</h2>
+
+    <h3>My position</h3>
+    <div class="quote"><p>The balance should sit with constraint treated as a <strong>design parameter from the start</strong>, not a cost litigated after the fact. Capability should still be pursued aggressively — the evidence below argues for architecture that assumes the constraint, not for scaling capability back.</p></div>
+
+    <h3>Two business examples</h3>
+    <div class="ex">
+      <div class="excard">
+        <h4>Meta</h4>
+        <p class="verdict v-amber">Adapted, at a cost</p>
+        <p class="fine">€1.2bn GDPR (2023) · €200m DMA (2025)</p>
+        <p>Ad-targeting model built on behavioral profiling. Fined over EU–US data transfers, then forced into a “pay-or-consent” redesign — which itself drew a further fine for not being a genuine free alternative.</p>
+        <div class="impl"><span>Managerial implication</span><p>Retrofitting compliance onto a live, capability-first model is slow, expensive, and still contested years on — it doesn't end the exposure.</p></div>
+      </div>
+      <div class="excard">
+        <h4>Clearview AI</h4>
+        <p class="verdict v-red">Excluded from market</p>
+        <p class="fine">€20m Italy · ~€30.5m Netherlands</p>
+        <p>Business model built on scraping public images to sell biometric matching. Ruled unlawful by two national DPAs; untargeted facial scraping sits in the AI Act's prohibited “unacceptable risk” category.</p>
+        <div class="impl"><span>Managerial implication</span><p>A model with no compliant path doesn't get fined into shape — it loses the EU market outright. Constraint wasn't a cost to manage; it was a go/no-go gate.</p></div>
+      </div>
+    </div>
+
+    <h3>Methodology</h3>
+    <p class="small">Findings are drawn from EU regulator primary sources (EDPB, Italy's Garante, the Dutch DPA) and the AI Act's official risk-category text, cross-checked against contemporaneous compliance-industry and business-press coverage of both enforcement actions.</p>
+  </article>
+
+  <!-- Activity 3 -->
+  <article class="activity" id="a3">
+    <div class="a-head"><span class="a-num">Activity 3</span><span class="a-date">22 Sep 2026</span><span class="a-type">Four diagrams</span></div>
+    <h2>IT in a hospital vs a regular company</h2>
+
+    <div class="diagrams">
+      <div class="dg">
+        <h4>1. Challenges: regular company vs hospital</h4>
+        <div class="cols3">
+          <div class="k-blue"><div class="colh">Company only</div>
+            <div class="chip">Pressure for fast ROI</div><div class="chip">Downtime = lost money</div><div class="chip">Can test and fail fast</div><div class="chip">Less regulation</div></div>
+          <div class="k-purple"><div class="colh">Shared</div>
+            <div class="chip">Resistance to change</div><div class="chip">Integration with old systems</div><div class="chip">Data migration</div><div class="chip">Budget and time overruns</div><div class="chip">User training</div></div>
+          <div class="k-red"><div class="colh">Hospital only</div>
+            <div class="chip strong">Errors can harm patients</div><div class="chip">Runs 24/7, no downtime allowed</div><div class="chip">Strict health data rules</div><div class="chip">Very busy staff</div></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="note"><b>Key idea:</b> same challenges, higher stakes. In a company a delay costs money; in a hospital it can cost a patient's health.</div>
+      </div>
+
+      <div class="dg">
+        <h4>2. Root cause: why do IT projects fail?</h4>
+        <div class="fish">
+          <div class="causes">
+            <div class="cause"><b>Technology</b><ul><li>Old systems hard to connect</li><li>Too much customisation</li></ul></div>
+            <div class="cause"><b>Data</b><ul><li>Poor data quality</li><li>Slow data migration</li></ul></div>
+            <div class="cause hot"><b>People</b><ul><li>Users involved too late</li><li>Resistance to change</li></ul></div>
+            <div class="cause hot"><b>Communication</b><ul><li>Unclear requirements</li><li>IT and users misunderstand each other</li></ul></div>
+          </div>
+          <div class="arrow" aria-hidden="true">↓</div>
+          <div class="effect">IT project delayed or over budget</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="note"><b>Main root cause: people and communication.</b> Technology usually fails because user needs were not understood. The talk reinforced this view.</div>
+      </div>
+
+      <div class="dg">
+        <h4>3. The future with AI</h4>
+        <div class="flow">
+          <div class="corner"></div><div class="h">Collect data</div><div class="h">Process</div><div class="h">Decide</div><div class="h">Act</div>
+          <div class="rl">Today</div><div class="c">Manual data entry</div><div class="c">Staff handle every case</div><div class="c">Based on past reports</div><div class="c">Problems found after they happen</div>
+          <div class="rl ai-l">With AI</div><div class="c ai">Automatic data capture</div><div class="c ai">AI handles routine cases</div><div class="c ai">AI predicts and recommends</div><div class="c ai">Problems prevented in advance</div>
+        </div>
+        <p class="lab"><b>In the lab (LIS):</b> normal results validated automatically, instant alerts for critical values.</p>
+        <div class="beyond">
+          <div><b>ERP:</b> demand forecasting</div><div><b>CRM:</b> chatbots, personalisation</div>
+          <div class="mid">AI beyond healthcare</div>
+          <div><b>Finance:</b> fraud detection</div><div><b>HR:</b> CV screening</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="note"><b>Key shift:</b> from recording the past to predicting the future. People supervise, AI does the routine.</div>
+      </div>
+
+      <div class="dg">
+        <h4>4. EX or CX: where should a leader start?</h4>
+        <div class="loop">
+          <div class="node n-ex"><b>EX</b>Internal team</div>
+          <div class="links">Good tools, less workload = better service →<br>← Happy customers = less pressure, more motivation</div>
+          <div class="node n-cx"><b>CX</b>External customers</div>
+        </div>
+        <p class="cap good">Virtuous circle</p>
+        <div class="cycle" aria-label="Ignore the team, then stress and errors, then worse CX, then more complaints, and back to the start">
+          <span class="s">Ignore the team</span><span class="a">→</span><span class="s">Stress and errors</span>
+          <span class="a">↑</span><span></span><span class="a">↓</span>
+          <span class="s">More complaints</span><span class="a">←</span><span class="s">Worse CX</span>
+        </div>
+        <p class="cap bad">Vicious circle</p>
+        <div class="spacer"></div>
+        <div class="note"><b>My answer:</b> start with EX, aim for CX. The team delivers the customer experience. You can improve one alone in the short term, but in the long term they rise or fall together.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Activity 4 -->
+  <article class="activity" id="a4">
+    <div class="a-head"><span class="a-num">Activity 4</span><span class="a-date">1 Oct 2026</span><span class="a-type">Reflection</span></div>
+    <h2>My personal takeaway on AI governance</h2>
+    <div class="text">
+      <p>Rosenberg (2026) changed how I think about AI governance. I used to see it mainly as a legal or compliance checkbox. The book presents it as a strategic management system that should be built into how an organization runs.</p>
+      <p>The idea that stuck with me most is that governance should be <b>proactive rather than reactive</b>. Organizations shouldn't wait for an AI failure or a new regulation before acting. They should set up clear structures, roles, oversight tools and risk processes from the start, so that innovation and accountability grow together.</p>
+      <p>From an MIS perspective, this makes sense: just as we govern data and information systems to make sure they create value and stay secure, AI needs the same deliberate oversight to stay trustworthy and aligned with business goals. My main takeaway is that good AI governance does not slow innovation down. It is what allows an organization to adopt AI confidently, responsibly and sustainably over the long term.</p>
+    </div>
+  </article>
+
+  <!-- Activity 5 -->
+  <article class="activity" id="a5">
+    <div class="a-head"><span class="a-num">Activity 5</span><span class="a-date">13 Oct 2026</span><span class="a-type">Debate</span></div>
+    <h2>Debating AI and Cognitive Dependence</h2>
+    <div class="text">
+      <p>In my view, the paper raises an important warning, but as individuals we still have a choice. Using AI doesn't automatically make us dependent; what matters is how we use it. If we think first, check its answers, and keep doing some tasks on our own, AI can support our thinking instead of replacing it. The paper itself makes this point: the problem isn't using AI, it's letting it do the thinking for us.</p>
+      <p>I do agree that pressure from schools, workplaces and the people around us makes this harder, which is why the paper's idea that prevention is easier than reversal matters. So I believe the responsibility starts with each of us: use AI as a tool, not a replacement for our own minds.</p>
+    </div>
+  </article>
+
+  <!-- Activity 6 -->
+  <article class="activity" id="a6">
+    <div class="a-head"><span class="a-num">Activity 6</span><span class="a-date">12 Nov 2026</span><span class="a-type">Talk takeaways</span></div>
+    <h2>Masah's talk: two takeaways</h2>
+    <ol class="take">
+      <li><b>Nature is a powerful source of ideas for solving business problems.</b> There's no single best algorithm, so the right one depends on the task, and combining several often works best.</li>
+      <li><b>AI learns the way a baby does, through examples, mistakes and experience.</b> This is how it can recognise voices, faces, objects and emotions, and recommend content on social media. It should support our thinking, not replace it, so we need to stay curious and keep thinking for ourselves.</li>
+    </ol>
+  </article>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="yr"></span> NASSA — Senior Management &amp; Information Technologies</span>
+    <a class="back" href="index.html#individual">← Back to team page</a>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
